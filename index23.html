@@ -1,0 +1,3489 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plano BCB Técnico 2026/2027 — Dashboard de Estudos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-alt: #f3f4f6;
+      --surface-hover: #e5e7eb;
+      --text: #111827;
+      --text-muted: #525866;
+      --border: #e5e7eb;
+      --primary: #1f2937;
+      --primary-hover: #111827;
+      --primary-soft: #f3f4f6;
+      --primary-border: #d1d5db;
+      --accent: #334155;
+      --accent-soft: #f1f5f9;
+      --accent-border: #cbd5e1;
+      --indigo: #475569;
+      --indigo-soft: #f1f5f9;
+      --indigo-border: #cbd5e1;
+      --warning: #854d0e;
+      --warning-soft: #faf8f5;
+      --warning-border: #e5dccb;
+      --danger: #991b1b;
+      --danger-soft: #faf5f5;
+      --danger-border: #e6cfcf;
+      --shadow: 0 1px 2px rgba(17, 24, 39, 0.05);
+      --radius: 14px;
+      --radius-sm: 10px;
+    }
+
+    html.dark {
+      --bg: #0f1115;
+      --surface: #161920;
+      --surface-alt: #1e222b;
+      --surface-hover: #262b36;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border: #2a2f3a;
+      --primary: #e5e7eb;
+      --primary-hover: #f9fafb;
+      --primary-soft: rgba(229, 231, 235, 0.1);
+      --primary-border: rgba(229, 231, 235, 0.25);
+      --accent: #cbd5e1;
+      --accent-soft: rgba(203, 213, 225, 0.08);
+      --accent-border: rgba(203, 213, 225, 0.22);
+      --indigo: #d1d5db;
+      --indigo-soft: rgba(209, 213, 219, 0.1);
+      --indigo-border: rgba(209, 213, 219, 0.22);
+      --warning: #d6c29f;
+      --warning-soft: rgba(214, 194, 159, 0.1);
+      --warning-border: rgba(214, 194, 159, 0.28);
+      --danger: #e5a3a3;
+      --danger-soft: rgba(229, 163, 163, 0.1);
+      --danger-border: rgba(229, 163, 163, 0.28);
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .app-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow);
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 0 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #1f2937, #374151);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    html.dark .brand-icon {
+      background: linear-gradient(135deg, #374151, #1f2937);
+      border: 1px solid #4b5563;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .countdown-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+    }
+
+    /* Status Banner */
+    .status-banner {
+      background: var(--accent-soft);
+      border-top: 1px solid var(--accent-border);
+      border-bottom: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 0;
+    }
+
+    .status-banner .container {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Main Tabs Navigation */
+    .main-nav {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 0 0;
+      scrollbar-width: none;
+    }
+
+    .main-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Strict Tab Panel Isolation */
+    main {
+      padding: 24px 0 48px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .subtab-panel {
+      display: none;
+    }
+
+    .subtab-panel.active {
+      display: block;
+    }
+
+    /* Layout Helpers */
+    .stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      margin: 2px 0 0;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Grids */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 540px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    @media (min-width: 900px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    /* KPI Card */
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .kpi-value {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Chart Container (fixed height so Chart.js never stretches) */
+    .chart-container {
+      position: relative;
+      height: 260px;
+      width: 100%;
+    }
+
+    /* Progress Bars */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    html.dark .btn-primary {
+      color: #0f1115;
+    }
+
+    .btn-secondary {
+      background: var(--surface-alt);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    .btn-indigo {
+      background: var(--indigo);
+      color: #fff;
+    }
+
+    .btn-indigo:hover {
+      opacity: 0.92;
+    }
+
+    html.dark .btn-indigo {
+      color: #0f1115;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Subtabs */
+    .subtab-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .subtab-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subtab-btn:hover {
+      color: var(--text);
+      background: var(--surface-hover);
+    }
+
+    .subtab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    html.dark .subtab-btn.active {
+      color: #0f1115;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      line-height: 1.3;
+    }
+
+    .badge-max { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); }
+    .badge-high { background: var(--warning-soft); color: var(--warning); border-color: var(--warning-border); }
+    .badge-med { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+    .badge-low { background: var(--primary-soft); color: var(--primary); border-color: var(--primary-border); }
+    .badge-gym { background: var(--indigo-soft); color: var(--indigo); border-color: var(--indigo-border); }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Cycle Cards */
+    .cycle-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 700px) {
+      .cycle-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .cycle-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .day-hours {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 13px;
+      transition: background 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: var(--surface-hover);
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    /* Syllabus Subject Accordions */
+    .subject-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .subject-card summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      user-select: none;
+    }
+
+    .subject-card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .subject-card-body {
+      padding: 0 20px 18px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      padding-top: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .subject-card-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Guide Info Boxes */
+    .info-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+    }
+
+    .info-box h5 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .info-box p {
+      margin: 0;
+      color: var(--text-muted);
+    }
+
+    .code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+
+    .code-kw { color: #38bdf8; }
+    .code-str { color: #fbbf24; }
+    .code-cmt { color: #34d399; }
+
+    /* Hero Guides */
+    .guide-hero {
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      color: #ffffff;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .guide-hero-afo {
+      background: linear-gradient(135deg, #111827, #374151);
+    }
+
+    .guide-hero-ti {
+      background: linear-gradient(135deg, #1e293b, #334155);
+    }
+
+    .guide-hero h3 {
+      margin: 4px 0;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .guide-hero p {
+      margin: 0;
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    /* Accordions */
+    details.accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    details.accordion summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 18px;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    details.accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.accordion .accordion-body {
+      padding: 14px 18px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Quizzes */
+    .quiz-item {
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-question {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-hover);
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .quiz-exp {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      display: none;
+    }
+
+    .quiz-exp.show {
+      display: block;
+    }
+
+    .quiz-exp.ok {
+      background: var(--primary-soft);
+      border-color: var(--primary-border);
+      color: var(--text);
+    }
+
+    .quiz-exp.err {
+      background: var(--danger-soft);
+      border-color: var(--danger-border);
+      color: var(--text);
+    }
+
+    /* Filter Row */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .filter-row input {
+      flex: 1 1 220px;
+    }
+
+    .filter-row select {
+      flex: 0 1 200px;
+    }
+
+    /* Rules List */
+    .rules-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .rules-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .rule-item {
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .rule-item strong {
+      display: block;
+      font-size: 13px;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .rule-item span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Upload & Library (Apostilas & Resumos) */
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+      background: var(--surface-alt);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dropzone-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+      line-height: 1;
+    }
+
+    .dropzone-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+
+    .dropzone-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .status-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .status-box.show {
+      display: flex;
+    }
+
+    .status-box.info {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+
+    .status-box.ok {
+      border-color: var(--primary-border);
+      background: var(--primary-soft);
+      color: var(--text);
+    }
+
+    .status-box.warn {
+      border-color: var(--warning-border);
+      background: var(--warning-soft);
+      color: var(--text);
+    }
+
+    .lib-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .lib-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .lib-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .lib-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .lib-card-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .lib-card-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .lib-card-preview {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      max-height: 92px;
+      overflow: hidden;
+      line-height: 1.45;
+    }
+
+    .lib-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    /* Summary Reading Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 820px;
+      max-height: 90vh;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text);
+    }
+
+    .modal-footer {
+      padding: 12px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .summary-content h4 {
+      margin: 14px 0 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .summary-content h4:first-child {
+      margin-top: 0;
+    }
+
+    .summary-content ul {
+      margin: 6px 0 10px;
+      padding-left: 20px;
+    }
+
+    .summary-content li {
+      margin-bottom: 4px;
+    }
+
+    .summary-content p {
+      margin: 6px 0 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="app-header">
+    <div class="container">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon">BC</div>
+          <div>
+            <h1>Plano BCB Técnico 2026/2027</h1>
+            <p>Edital nº 02/2026 &middot; Banca FGV &middot; Remuneração R$ 8.300</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="countdown-badge" id="countdown-badge">⏳ Prova: 11/04/2027</div>
+          <button type="button" class="icon-btn" id="theme-toggle" aria-label="Alternar tema">
+            <span id="theme-icon">🌙</span> <span id="theme-label">Escuro</span>
+          </button>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button type="button" class="tab-btn active" data-tab="overview">Visão Geral</button>
+        <button type="button" class="tab-btn" data-tab="cycle">Ciclo Semanal</button>
+        <button type="button" class="tab-btn" data-tab="syllabus">Edital &amp; Matérias</button>
+        <button type="button" class="tab-btn" data-tab="logs">Registro &amp; Redações</button>
+        <button type="button" class="tab-btn" data-tab="library">📚 Apostilas &amp; Resumos</button>
+      </nav>
+    </div>
+
+    <div class="status-banner">
+      <div class="container">
+        <span>📋 Inscrições: <strong>04/01/2027 a 04/02/2027</strong> (taxa R$ 70,00) &middot; Isenção: 04/01 a 06/01/2027</span>
+        <span id="registration-status">Aguardando abertura das inscrições</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="container">
+    <!-- ================= TAB 1: VISÃO GERAL ================= -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="stack">
+        <!-- KPIs -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Progresso do Edital</div>
+            <div class="kpi-value" id="kpi-syllabus">0%</div>
+            <div class="kpi-sub" id="kpi-syllabus-sub">0 de 0 tópicos</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Horas na Semana</div>
+            <div class="kpi-value" id="kpi-hours">0h00</div>
+            <div class="kpi-sub" id="kpi-hours-sub">Meta: 17h30 &middot; Registradas: 0h00</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Taxa de Acerto</div>
+            <div class="kpi-value" id="kpi-accuracy">—</div>
+            <div class="kpi-sub" id="kpi-accuracy-sub">0 questões feitas</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Treinos na Semana</div>
+            <div class="kpi-value" id="kpi-gym">0 / 3</div>
+            <div class="kpi-sub">Terça, Quinta e Sábado</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Média Redações</div>
+            <div class="kpi-value" id="kpi-essay">—</div>
+            <div class="kpi-sub" id="kpi-essay-sub">Meta mín.: 30 / 60 pts</div>
+          </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Horas Estudadas por Matéria</h2>
+                <p class="card-subtitle" id="hours-chart-sub">Total acumulado pelos registros da aba Registro &amp; Redações</p>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="hoursChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Distribuição dos Pontos da Prova</h2>
+                <p class="card-subtitle">Total de 150 pontos (90 Objetiva + 60 Discursiva)</p>
+              </div>
+            </div>
+            <div class="chart-container">
+              <canvas id="pointsChart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rules & Minimums -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Regras da Prova &amp; Mínimos Eliminatórios</h2>
+              <p class="card-subtitle">Cargo: Técnico do Banco Central do Brasil &middot; Área: Suporte Técnico Administrativo</p>
+            </div>
+          </div>
+          <div class="rules-grid">
+            <div class="rule-item">
+              <strong>Estrutura &amp; Horário</strong>
+              <span>80 questões objetivas + 1 Redação (20 a 30 linhas). Prova provável em <strong>11/04/2027, das 8h às 13h30</strong> (portões fecham às 7h30).</span>
+            </div>
+            <div class="rule-item">
+              <strong>Mínimos para Aprovação</strong>
+              <span><strong>15 acertos</strong> em Conhecimentos Gerais (30q), <strong>25 acertos</strong> em Específicos (50q) e <strong>30 pontos</strong> na Redação (de 60).</span>
+            </div>
+            <div class="rule-item">
+              <strong>Vagas &amp; Lotação</strong>
+              <span><strong>50 vagas</strong> imediatas + CR (31 AC, 3 PcD, 13 PPP, 2 Indígenas, 1 Quilombola). Sem remoção durante estágio probatório.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 2: CICLO SEMANAL ================= -->
+    <section id="tab-cycle" class="tab-panel">
+      <div class="stack">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Ciclo Semanal Fixo — Trabalho (8h–18h) + Academia 3x</h2>
+              <p class="card-subtitle">Meta semanal: <strong>17h30 líquidas</strong> de estudo + <strong>3 treinos</strong> (Terça, Quinta e Sábado)</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="reset-cycle-btn">↺ Iniciar Nova Semana</button>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; font-weight:600; margin-bottom:6px;">
+            <span>Progresso semanal concluído</span>
+            <span id="cycle-progress-text">0% (0h00 / 17h30)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="cycle-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="cycle-grid" id="cycle-container">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 3: EDITAL & MATÉRIAS ================= -->
+    <section id="tab-syllabus" class="tab-panel">
+      <div class="stack">
+        <div class="card">
+          <div class="card-header" style="margin-bottom:0;">
+            <div>
+              <h2 class="card-title">Edital &amp; Materiais de Estudo</h2>
+              <p class="card-subtitle">Alterne entre o checklist verticalizado do Anexo I e os resumos esquematizados com mini-simulados FGV.</p>
+            </div>
+            <div class="subtab-bar">
+              <button type="button" class="subtab-btn active" data-subtab="checklist">Checklist do Edital</button>
+              <button type="button" class="subtab-btn" data-subtab="afo">Resumo AFO (Item 1)</button>
+              <button type="button" class="subtab-btn" data-subtab="tiseg">Guia TI + Segurança (Item 2)</button>
+              <button type="button" class="btn btn-indigo btn-sm" id="shortcut-to-library">📚 Biblioteca &amp; Resumos</button>
+            </div>
+          </div>
+
+          <div class="filter-row" id="syllabus-filters">
+            <input type="text" id="syllabus-search" placeholder="Buscar matéria ou tópico..." />
+            <select id="syllabus-priority">
+              <option value="Todas">Prioridade: Todas</option>
+              <option value="Máxima">Prioridade: Máxima</option>
+              <option value="Alta">Prioridade: Alta</option>
+              <option value="Média">Prioridade: Média</option>
+              <option value="Baixa">Prioridade: Baixa</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SUB-TAB A: CHECKLIST -->
+        <div id="subtab-checklist" class="subtab-panel active">
+          <div class="stack" id="syllabus-container">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- SUB-TAB B: RESUMO AFO (ITEM 1) -->
+        <div id="subtab-afo" class="subtab-panel">
+          <div class="stack">
+            <div class="guide-hero guide-hero-afo">
+              <div>
+                <span class="badge badge-low" style="margin-bottom:6px;">Item 1 &middot; Prioridade Máxima</span>
+                <h3>Resumo Esquematizado de AFO</h3>
+                <p>Gestão Orçamentária e Financeira &middot; 8 questões &middot; Peso 1,2 = 9,6 pts na Objetiva</p>
+              </div>
+              <a href="#afo-quiz-card" class="btn btn-primary">Ir para Mini-Simulado (4q)</a>
+            </div>
+
+            <div class="card">
+              <h4 class="card-title" style="margin-bottom:10px;">1. Estrutura Orçamentária do BCB (OGU &times; OAM)</h4>
+              <p class="card-subtitle" style="margin-bottom:12px;">O Banco Central possui autonomia técnica, operacional, administrativa e financeira (LC nº 179/2021). Seus orçamentos se dividem em:</p>
+              <div class="grid-2">
+                <div class="info-box" style="border-color: var(--accent-border); background: var(--accent-soft);">
+                  <h5>OGU — Orçamento Geral da União</h5>
+                  <p>Integra a LOA federal. Cobre <strong>despesas administrativas</strong> do BCB: pessoal, custeio, contratos de TI, manutenção predial e investimentos.</p>
+                </div>
+                <div class="info-box" style="border-color: var(--warning-border); background: var(--warning-soft);">
+                  <h5>OAM — Orçamento da Autoridade Monetária</h5>
+                  <p>Registra <strong>receitas e encargos das operações de autoridade monetária</strong>: política monetária, cambial, emissão de moeda, reservas internacionais e títulos públicos.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4 class="card-title" style="margin-bottom:12px;">2. Instrumentos de Planejamento (PPA, LDO e LOA — CF/88, Art. 165)</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Instrumento</th>
+                      <th>Vigência</th>
+                      <th>Função Principal</th>
+                      <th>Envio</th>
+                      <th>Devolução</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong style="color:var(--primary);">PPA</strong></td>
+                      <td>4 anos</td>
+                      <td><strong>DOM:</strong> Diretrizes, Objetivos e Metas de médio prazo (despesas de capital e programas continuados).</td>
+                      <td>Até 31/ago (1º ano)</td>
+                      <td>Até 22/dez</td>
+                    </tr>
+                    <tr>
+                      <td><strong style="color:var(--accent);">LDO</strong></td>
+                      <td>1 ano</td>
+                      <td>Metas e prioridades, <strong>orienta a elaboração da LOA</strong>, dispõe sobre alterações tributárias e agências financeiras.</td>
+                      <td>Até 15/abr</td>
+                      <td>Até 17/jul</td>
+                    </tr>
+                    <tr>
+                      <td><strong style="color:var(--indigo);">LOA</strong></td>
+                      <td>1 ano</td>
+                      <td>Estima receitas e fixa despesas. Composta por: <strong>Fiscal</strong>, <strong>Seguridade Social</strong> e <strong>Investimento das Estatais</strong>.</td>
+                      <td>Até 31/ago</td>
+                      <td>Até 22/dez</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="card">
+                <h4 class="card-title" style="margin-bottom:10px;">3. Princípios Orçamentários</h4>
+                <div class="stack" style="gap:8px; font-size:13px; color:var(--text-muted);">
+                  <div><strong style="color:var(--text);">Unidade:</strong> cada ente deve ter apenas um orçamento consolidado.</div>
+                  <div><strong style="color:var(--text);">Universalidade:</strong> todas as receitas e despesas devem constar na LOA.</div>
+                  <div><strong style="color:var(--text);">Anualidade:</strong> vigência de 1 exercício financeiro (01/01 a 31/12).</div>
+                  <div><strong style="color:var(--text);">Exclusividade:</strong> LOA trata só de receita/despesa (exceção: créditos suplementares e operações de crédito).</div>
+                  <div><strong style="color:var(--text);">Especificação:</strong> veda autorizações globais; exige detalhamento.</div>
+                  <div><strong style="color:var(--text);">Equilíbrio:</strong> despesas fixadas não devem superar receitas previstas.</div>
+                  <div><strong style="color:var(--text);">Não afetação:</strong> veda vincular receita de impostos a órgão, fundo ou despesa (salvo exceções constitucionais).</div>
+                </div>
+              </div>
+              <div class="card">
+                <h4 class="card-title" style="margin-bottom:10px;">4. Créditos Adicionais</h4>
+                <div class="stack" style="gap:10px;">
+                  <div class="info-box">
+                    <h5>Suplementares</h5>
+                    <p>Reforço de dotação <strong>já existente</strong>. Autorizados por lei (pode constar na própria LOA). Exigem indicação de fonte.</p>
+                  </div>
+                  <div class="info-box">
+                    <h5>Especiais</h5>
+                    <p>Despesa <strong>nova sem dotação específica</strong>. Exigem lei específica e indicação de fonte.</p>
+                  </div>
+                  <div class="info-box">
+                    <h5>Extraordinários</h5>
+                    <p>Despesas <strong>imprevisíveis e urgentes</strong> (guerra, calamidade). Abertos por MP na União; dispensam indicação prévia de fonte.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4 class="card-title" style="margin-bottom:12px;">5. Estágios da Despesa, RP, DEA &amp; Suprimento de Fundos</h4>
+              <div class="grid-4" style="margin-bottom:14px;">
+                <div class="info-box">
+                  <h5>1. Fixação</h5>
+                  <p>Inclusão na LOA (etapa de planejamento).</p>
+                </div>
+                <div class="info-box" style="border-color: var(--accent-border);">
+                  <h5>2. Empenho</h5>
+                  <p>Reserva dotação. Tipos: <strong>Ordinário</strong>, <strong>Estimativo</strong> e <strong>Global</strong>.</p>
+                </div>
+                <div class="info-box" style="border-color: var(--warning-border);">
+                  <h5>3. Liquidação</h5>
+                  <p>Verifica o direito do credor (atesto da nota/entrega).</p>
+                </div>
+                <div class="info-box" style="border-color: var(--primary-border);">
+                  <h5>4. Pagamento</h5>
+                  <p>Ordem Bancária após regular liquidação.</p>
+                </div>
+              </div>
+              <div class="grid-3">
+                <div class="info-box">
+                  <h5>Restos a Pagar (RP)</h5>
+                  <p>Empenhados e não pagos até 31/12. <strong>Processados:</strong> já liquidados. <strong>Não processados:</strong> não liquidados.</p>
+                </div>
+                <div class="info-box">
+                  <h5>DEA (Exercícios Anteriores)</h5>
+                  <p>Despesas de anos passados sem empenho próprio ou com RP cancelado, pagas com dotação do exercício atual.</p>
+                </div>
+                <div class="info-box">
+                  <h5>Suprimento de Fundos</h5>
+                  <p>Adiantamento a servidor para despesas excepcionais de pronto pagamento fora do rito normal de licitação.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="stack" style="gap:10px;">
+              <details class="accordion" open>
+                <summary><span>6. Lei nº 14.133/2021 — PCA, ETP, TR e Contratos</span><span>▾</span></summary>
+                <div class="accordion-body">
+                  <div><strong style="color:var(--text);">PCA (Plano de Contratações Anual):</strong> consolida todas as demandas de contratação/renovação para o exercício seguinte.</div>
+                  <div><strong style="color:var(--text);">ETP (Estudo Técnico Preliminar):</strong> primeiro documento do planejamento; analisa o problema, soluções de mercado e viabilidade técnica/econômica.</div>
+                  <div><strong style="color:var(--text);">TR (Termo de Referência):</strong> detalha objeto, critérios de medição, modelo de execução, fiscalização e pesquisa de preços.</div>
+                  <div><strong style="color:var(--text);">Reajuste &times; Repactuação:</strong> reajuste aplica índice inflacionário contratual; repactuação é voltada a serviços continuados com dedicação exclusiva de mão de obra (dissídio/CCT).</div>
+                </div>
+              </details>
+              <details class="accordion">
+                <summary><span>7. LRF — Lei de Responsabilidade Fiscal (LC nº 101/2000)</span><span>▾</span></summary>
+                <div class="accordion-body">
+                  <div><strong style="color:var(--text);">Limites de Despesa com Pessoal (sobre a RCL):</strong> União 50% (Executivo 40,9%, Legislativo 2,5%, Judiciário 6%, MPU 0,6%), Estados 60%, Municípios 60%.</div>
+                  <div><strong style="color:var(--text);">Relatórios:</strong> <strong>RREO</strong> (bimestral, até 30 dias após o fim do bimestre) e <strong>RGF</strong> (quadrimestral, até 30 dias após o fim do quadrimestre).</div>
+                </div>
+              </details>
+            </div>
+
+            <div class="card" id="afo-quiz-card">
+              <div class="card-header">
+                <div>
+                  <h4 class="card-title">Mini-Simulado Interativo: AFO (Estilo FGV)</h4>
+                  <p class="card-subtitle">Clique em uma alternativa para conferir o gabarito e a explicação.</p>
+                </div>
+                <span class="badge badge-low" id="afo-score">Placar: 0 / 4</span>
+              </div>
+              <div class="stack" style="gap:12px;" id="afo-quiz-container"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB C: GUIA TI + SEGURANÇA (ITEM 2) -->
+        <div id="subtab-tiseg" class="subtab-panel">
+          <div class="stack">
+            <div class="guide-hero guide-hero-ti">
+              <div>
+                <span class="badge badge-gym" style="margin-bottom:6px;">Item 2 &middot; Seu Ponto Forte</span>
+                <h3>Guia: Letramento em TI + Segurança Institucional</h3>
+                <p>10q de TI (peso 1,0) + 8q de Segurança Institucional (peso 1,2) = 19,6 pts na Objetiva</p>
+              </div>
+              <a href="#tiseg-quiz-card" class="btn btn-indigo">Ir para Mini-Simulado (5q)</a>
+            </div>
+
+            <div class="card">
+              <h4 class="card-title" style="margin-bottom:12px;">1. Banco de Dados, Normalização &amp; SQL</h4>
+              <div class="grid-2" style="margin-bottom:14px;">
+                <div class="stack" style="gap:8px; font-size:13px; color:var(--text-muted);">
+                  <div><strong style="color:var(--text);">Chaves:</strong> <strong>PK</strong> (identificador único e não nulo); <strong>FK</strong> (referencia PK de outra tabela garantindo integridade referencial).</div>
+                  <div><strong style="color:var(--text);">Normalização:</strong> <strong>1FN</strong> (valores atômicos); <strong>2FN</strong> (sem dependência parcial); <strong>3FN</strong> (sem dependência transitiva).</div>
+                  <div><strong style="color:var(--text);">NoSQL:</strong> documentos, chave-valor, colunas ou grafos; esquema flexível e escalabilidade horizontal.</div>
+                </div>
+                <div class="code-box">
+                  <div class="code-cmt">-- Comandos SQL básicos</div>
+                  <div><span class="code-kw">SELECT</span> nome <span class="code-kw">FROM</span> servidores <span class="code-kw">WHERE</span> ativo = 1;</div>
+                  <div><span class="code-kw">INSERT INTO</span> servidores (nome) <span class="code-kw">VALUES</span> (<span class="code-str">'Ana'</span>);</div>
+                  <div><span class="code-kw">UPDATE</span> servidores <span class="code-kw">SET</span> ativo = 0 <span class="code-kw">WHERE</span> id = 42;</div>
+                  <div><span class="code-kw">DELETE FROM</span> servidores <span class="code-kw">WHERE</span> id = 42;</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>Critério</th><th>Relacional (SQL)</th><th>Não Relacional (NoSQL)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Estrutura</strong></td><td>Tabelas com esquema rígido</td><td>Esquema flexível (documentos, chave-valor, grafos)</td></tr>
+                    <tr><td><strong>Escalabilidade</strong></td><td>Predominantemente vertical</td><td>Horizontal (distribuição fácil)</td></tr>
+                    <tr><td><strong>Transações</strong></td><td>Forte consistência (ACID)</td><td>Alta disponibilidade / consistência eventual</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4 class="card-title" style="margin-bottom:12px;">2. Segurança da Informação &amp; LGPD</h4>
+              <div class="grid-3" style="margin-bottom:14px;">
+                <div class="info-box" style="border-color: var(--primary-border);">
+                  <h5>Confidencialidade</h5>
+                  <p>Acesso somente a autorizados (criptografia, controle de acesso).</p>
+                </div>
+                <div class="info-box" style="border-color: var(--accent-border);">
+                  <h5>Integridade</h5>
+                  <p>Dados exatos e inalterados indevidamente (hash, assinatura digital).</p>
+                </div>
+                <div class="info-box" style="border-color: var(--warning-border);">
+                  <h5>Disponibilidade</h5>
+                  <p>Acesso garantido quando necessário (backup 3-2-1, redundância).</p>
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="info-box">
+                  <h5>Autenticação &amp; Ameaças</h5>
+                  <p><strong>MFA/biometria</strong> provam identidade (autenticação). Princípio do menor privilégio controla acesso (autorização). Principais ameaças: <strong>malware, ransomware, phishing, engenharia social e DDoS</strong>.</p>
+                </div>
+                <div class="info-box">
+                  <h5>LGPD &amp; Backup 3-2-1</h5>
+                  <p><strong>Backup 3-2-1:</strong> 3 cópias, 2 mídias diferentes, 1 cópia externa/offline. <strong>LGPD:</strong> finalidade, adequação, <strong>necessidade (mínimo de dados)</strong>, transparência, segurança e prevenção.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4 class="card-title" style="margin-bottom:12px;">3. Inteligência Artificial (IA), ML &amp; LLMs</h4>
+              <div class="table-wrap" style="margin-bottom:12px;">
+                <table>
+                  <thead>
+                    <tr><th>Conceito</th><th>Definição &amp; Relação</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>IA</strong></td><td>Campo amplo de sistemas que realizam tarefas que simulam inteligência humana.</td></tr>
+                    <tr><td><strong>Machine Learning (ML)</strong></td><td>Aprende padrões com dados: <strong>Supervisionado</strong> (rotulado), <strong>Não supervisionado</strong> (sem rótulo/clustering) e <strong>Por reforço</strong> (recompensa/punição).</td></tr>
+                    <tr><td><strong>Deep Learning</strong></td><td>Subcampo do ML baseado em redes neurais profundas (base de LLMs e visão computacional).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="info-box">
+                <h5>IA Generativa, LLMs &amp; Riscos</h5>
+                <p>Modelos treinados com conjuntos de <em>treino, validação e teste</em> geram conteúdo a partir de <strong>prompts</strong>. Principais limitações: <strong>alucinações</strong> (respostas falsas com tom confiante) e <strong>vieses algorítmicos</strong>. Exige transparência e <strong>supervisão humana</strong>.</p>
+              </div>
+            </div>
+
+            <div class="card">
+              <h4 class="card-title" style="margin-bottom:12px;">4. Segurança Institucional &amp; Continuidade</h4>
+              <div class="grid-2">
+                <div class="info-box">
+                  <h5>Gestão de Riscos Operacionais</h5>
+                  <p>Mapeia <strong>ativos, ameaças e vulnerabilidades</strong>. Avalia <strong>Probabilidade &times; Impacto</strong>. Tratamento: mitigar, evitar, transferir ou aceitar.</p>
+                </div>
+                <div class="info-box">
+                  <h5>Continuidade de Negócios (RTO &times; RPO)</h5>
+                  <p><strong>RTO:</strong> tempo máximo tolerável de indisponibilidade. <strong>RPO:</strong> perda máxima tolerável de dados (em tempo).</p>
+                </div>
+                <div class="info-box">
+                  <h5>Prevenção a Fraudes Internas</h5>
+                  <p><strong>Segregação de funções</strong> (quem autoriza não executa nem confere sozinho), controles preventivos/detectivos e auditoria.</p>
+                </div>
+                <div class="info-box">
+                  <h5>Inteligência Competitiva</h5>
+                  <p>Coleta, análise e proteção ética/legal de informações estratégicas contra vazamentos e espionagem corporativa.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" id="tiseg-quiz-card">
+              <div class="card-header">
+                <div>
+                  <h4 class="card-title">Mini-Simulado Interativo: TI + Segurança (Estilo FGV)</h4>
+                  <p class="card-subtitle">5 questões sobre SQL/NoSQL, Segurança/LGPD, IA/LLMs e Gestão de Riscos.</p>
+                </div>
+                <span class="badge badge-gym" id="tiseg-score">Placar: 0 / 5</span>
+              </div>
+              <div class="stack" style="gap:12px;" id="tiseg-quiz-container"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 4: REGISTRO & REDAÇÕES ================= -->
+    <section id="tab-logs" class="tab-panel">
+      <div class="stack">
+        <!-- Backup Bar -->
+        <div class="card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+          <div>
+            <h2 class="card-title">Backup &amp; Gerenciamento de Dados</h2>
+            <p class="card-subtitle">Tudo é salvo automaticamente no seu navegador (<code>localStorage</code>).</p>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button type="button" class="btn btn-secondary btn-sm" id="export-btn">⬇ Exportar JSON</button>
+            <label class="btn btn-secondary btn-sm" style="margin:0;">
+              ⬆ Importar JSON
+              <input type="file" id="import-input" accept="application/json" class="hidden" />
+            </label>
+            <button type="button" class="btn btn-danger btn-sm" id="reset-all-btn">🗑 Zerar tudo</button>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <!-- Study Session Form -->
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:14px;">Registrar Sessão de Estudo</h3>
+            <form id="study-form" class="form-grid">
+              <div class="field">
+                <label for="st-date">Data</label>
+                <input type="date" id="st-date" required />
+              </div>
+              <div class="field">
+                <label for="st-subject">Matéria</label>
+                <select id="st-subject" required></select>
+              </div>
+              <div class="field">
+                <label for="st-minutes">Minutos estudados</label>
+                <input type="number" id="st-minutes" min="5" max="720" placeholder="Ex.: 90" required />
+              </div>
+              <div class="field">
+                <label for="st-questions">Questões feitas</label>
+                <input type="number" id="st-questions" min="0" value="0" />
+              </div>
+              <div class="field">
+                <label for="st-correct">Acertos</label>
+                <input type="number" id="st-correct" min="0" value="0" />
+              </div>
+              <div class="field field-full">
+                <label for="st-notes">Observações</label>
+                <input type="text" id="st-notes" placeholder="Ex.: Lei 14.133, questões FGV..." />
+              </div>
+              <div class="field-full">
+                <button type="submit" class="btn btn-primary" style="width:100%;">+ Salvar Sessão</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Essay Form -->
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:14px;">Registrar Redação (Máx. 60 pts)</h3>
+            <form id="essay-form" class="form-grid">
+              <div class="field">
+                <label for="es-date">Data</label>
+                <input type="date" id="es-date" required />
+              </div>
+              <div class="field">
+                <label for="es-lines">Linhas (20–30)</label>
+                <input type="number" id="es-lines" min="1" max="30" placeholder="Ex.: 28" required />
+              </div>
+              <div class="field field-full">
+                <label for="es-theme">Tema</label>
+                <input type="text" id="es-theme" placeholder="Ex.: IA e ética no serviço público" required />
+              </div>
+              <div class="field">
+                <label for="es-score">Nota (/60)</label>
+                <input type="number" id="es-score" min="0" max="60" step="0.5" placeholder="Ex.: 48" required />
+              </div>
+              <div class="field field-full">
+                <label for="es-notes">Pontos a melhorar</label>
+                <input type="text" id="es-notes" placeholder="Ex.: Coesão entre parágrafos, crase..." />
+              </div>
+              <div class="field-full">
+                <button type="submit" class="btn btn-indigo" style="width:100%;">+ Salvar Redação</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Study History Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Histórico de Sessões de Estudo</h3>
+            <span class="badge badge-low" id="study-count-badge">0 sessões</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Matéria</th>
+                  <th>Tempo</th>
+                  <th>Questões</th>
+                  <th>Acertos</th>
+                  <th>Observações</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="study-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Essay History Table -->
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Histórico de Redações</h3>
+            <span class="badge badge-gym" id="essay-avg-badge">Média: —</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Tema</th>
+                  <th>Linhas</th>
+                  <th>Nota (/60)</th>
+                  <th>Pontos a melhorar</th>
+                  <th>Ação</th>
+                </tr>
+              </thead>
+              <tbody id="essay-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TAB 5: APOSTILAS & RESUMOS ================= -->
+    <section id="tab-library" class="tab-panel">
+      <div class="stack">
+        <!-- Upload & Auto Summary Card -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Subir Apostila ou Arquivo &amp; Gerar Resumo Automático</h2>
+              <p class="card-subtitle">Envie arquivos <strong>.PDF</strong>, <strong>.TXT</strong> ou <strong>.MD</strong> (ou cole o texto manualmente). O conteúdo é extraído no navegador e resumido automaticamente para o estilo FGV.</p>
+            </div>
+            <span class="badge badge-low" id="lib-count-badge">0 itens na biblioteca</span>
+          </div>
+
+          <div class="form-grid" style="margin-bottom:14px;">
+            <div class="field">
+              <label for="lib-subject">Matéria do Edital</label>
+              <select id="lib-subject"></select>
+            </div>
+            <div class="field">
+              <label for="lib-style">Estilo de Resumo</label>
+              <select id="lib-style">
+                <option value="executivo">Resumo Executivo em Tópicos</option>
+                <option value="fgv">Pontos de Prova / Pegadinhas FGV</option>
+                <option value="flashcards">Flashcards Pergunta &amp; Resposta</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="dropzone" id="lib-dropzone" role="button" tabindex="0" aria-label="Selecionar ou arrastar arquivo PDF, TXT ou MD">
+            <div class="dropzone-icon">📄</div>
+            <p class="dropzone-title">Arraste e solte seu PDF, TXT ou MD aqui</p>
+            <p class="dropzone-sub">ou clique para selecionar do computador &middot; Extração real de PDF feita localmente com pdf.js</p>
+            <input type="file" id="lib-file-input" accept=".pdf,.txt,.md,application/pdf,text/plain,text/markdown" class="hidden" />
+          </div>
+
+          <div style="margin-top:12px;">
+            <details class="accordion">
+              <summary><span>Ou colar texto manualmente (para trechos rápidos de lei seca, artigos ou anotações)</span><span>▾</span></summary>
+              <div class="accordion-body">
+                <div class="field">
+                  <label for="lib-manual-title">Título do Material</label>
+                  <input type="text" id="lib-manual-title" placeholder="Ex.: Art. 37 da CF/88 - Princípios da Administração" />
+                </div>
+                <div class="field">
+                  <label for="lib-manual-text">Cole o texto abaixo</label>
+                  <textarea id="lib-manual-text" rows="5" placeholder="Cole aqui o conteúdo que deseja resumir automaticamente..."></textarea>
+                </div>
+                <div>
+                  <button type="button" class="btn btn-primary" id="lib-manual-btn">✨ Gerar Resumo do Texto Colado</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div style="margin-top:12px;">
+            <details class="accordion">
+              <summary>
+                <span>⚙️ Chave da API Gemini (opcional — apenas para uso externo / GitHub Pages)</span>
+                <span class="badge badge-low" id="api-key-status-badge">Modo Padrão</span>
+              </summary>
+              <div class="accordion-body">
+                <p style="margin:0;">Deixe em branco se o resumo por IA já estiver funcionando no preview. Caso hospede o arquivo localmente ou no GitHub Pages/Netlify, cole sua chave do Google AI Studio abaixo. Ela fica salva separadamente no seu navegador e <strong>não é incluída</strong> no arquivo de backup JSON.</p>
+                <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+                  <input type="password" id="gemini-api-key-input" placeholder="Cole sua chave AIza... (opcional)" style="flex:1 1 240px;" autocomplete="off" />
+                  <button type="button" class="btn btn-secondary btn-sm" id="gemini-key-toggle">Mostrar</button>
+                  <button type="button" class="btn btn-primary btn-sm" id="gemini-key-save">Salvar Chave</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="gemini-key-clear">Limpar</button>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="status-box" id="lib-status" style="margin-top:14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <strong id="lib-status-title">Processando...</strong>
+              <span id="lib-status-pct" style="font-size:12px; font-weight:700;">0%</span>
+            </div>
+            <div class="progress-track" style="height:8px;">
+              <div class="progress-fill" id="lib-status-bar" style="width:0%;"></div>
+            </div>
+            <span id="lib-status-msg" style="font-size:12.5px; color:var(--text-muted);"></span>
+          </div>
+        </div>
+
+        <!-- Library Filter Bar -->
+        <div class="card">
+          <div class="card-header" style="margin-bottom:0;">
+            <div>
+              <h3 class="card-title">Biblioteca de Resumos Salvos</h3>
+              <p class="card-subtitle">Armazenada localmente no seu navegador (apenas metadados, trecho inicial e resumo completo).</p>
+            </div>
+          </div>
+          <div class="filter-row">
+            <input type="text" id="lib-search" placeholder="Buscar por título ou conteúdo do resumo..." />
+            <select id="lib-filter-subject">
+              <option value="Todas">Matéria: Todas</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Library Cards -->
+        <div class="lib-grid" id="lib-container"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Summary Reading Modal -->
+  <div class="modal-backdrop" id="lib-modal" role="dialog" aria-modal="true" aria-labelledby="lib-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 class="card-title" id="lib-modal-title">Resumo</h3>
+          <p class="card-subtitle" id="lib-modal-meta"></p>
+        </div>
+        <button type="button" class="icon-btn" id="lib-modal-close" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="summary-content" id="lib-modal-body"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="lib-modal-copy">📋 Copiar Resumo</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="lib-modal-download">⬇ Baixar .md</button>
+        <button type="button" class="btn btn-indigo btn-sm" id="lib-modal-regen">↻ Regenerar</button>
+        <button type="button" class="btn btn-primary btn-sm" id="lib-modal-done">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal (replaces native confirm) -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-dialog" style="max-width:460px;">
+      <div class="modal-header">
+        <div>
+          <h3 class="card-title" id="confirm-modal-title">Confirmar ação</h3>
+          <p class="card-subtitle" id="confirm-modal-sub">Esta ação não pode ser desfeita.</p>
+        </div>
+        <button type="button" class="icon-btn" id="confirm-modal-close" aria-label="Fechar">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-msg" style="margin:0;"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary btn-sm" id="confirm-modal-cancel">Cancelar</button>
+        <button type="button" class="btn btn-danger btn-sm" id="confirm-modal-ok">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'bcb_tecnico_dash_v2';
+      const GEMINI_KEY_STORAGE = 'bcb_tecnico_gemini_key';
+
+      // ================= DATA =================
+      const CYCLE_DAYS = [
+        {
+          id: 'seg', name: 'Segunda-feira', totalMin: 150, gym: false,
+          tasks: [
+            { id: 'seg-1', label: 'Gestão Orçamentária (1h30)', minutes: 90, isGym: false },
+            { id: 'seg-2', label: 'Português FGV (1h00)', minutes: 60, isGym: false }
+          ]
+        },
+        {
+          id: 'ter', name: 'Terça-feira', totalMin: 90, gym: true,
+          tasks: [
+            { id: 'ter-gym', label: '🏋️ Academia (18h15–19h30)', minutes: 0, isGym: true },
+            { id: 'ter-1', label: 'Direito Const. e Admin. (1h30)', minutes: 90, isGym: false }
+          ]
+        },
+        {
+          id: 'qua', name: 'Quarta-feira', totalMin: 150, gym: false,
+          tasks: [
+            { id: 'qua-1', label: 'Gestão Pública (1h15)', minutes: 75, isGym: false },
+            { id: 'qua-2', label: 'RLM / Mat. Financeira (1h15)', minutes: 75, isGym: false }
+          ]
+        },
+        {
+          id: 'qui', name: 'Quinta-feira', totalMin: 90, gym: true,
+          tasks: [
+            { id: 'qui-gym', label: '🏋️ Academia (18h15–19h30)', minutes: 0, isGym: true },
+            { id: 'qui-1', label: 'Gestão Orçamentária (1h30)', minutes: 90, isGym: false }
+          ]
+        },
+        {
+          id: 'sex', name: 'Sexta-feira', totalMin: 150, gym: false,
+          tasks: [
+            { id: 'sex-1', label: 'Logística e Patrimonial (1h15)', minutes: 75, isGym: false },
+            { id: 'sex-2', label: 'Gestão de Pessoas (1h15)', minutes: 75, isGym: false }
+          ]
+        },
+        {
+          id: 'sab', name: 'Sábado', totalMin: 270, gym: true,
+          tasks: [
+            { id: 'sab-gym', label: '🏋️ Academia', minutes: 0, isGym: true },
+            { id: 'sab-1', label: 'Segurança Institucional (1h15)', minutes: 75, isGym: false },
+            { id: 'sab-2', label: 'Questões Port./RLM (1h30)', minutes: 90, isGym: false },
+            { id: 'sab-3', label: 'TI e Cidadania (1h00)', minutes: 60, isGym: false },
+            { id: 'sab-4', label: 'Revisão semanal (45min)', minutes: 45, isGym: false }
+          ]
+        },
+        {
+          id: 'dom', name: 'Domingo', totalMin: 150, gym: false,
+          tasks: [
+            { id: 'dom-1', label: 'Redação à mão + correção (2h30)', minutes: 150, isGym: false }
+          ]
+        }
+      ];
+
+      const SUBJECTS = [
+        {
+          id: 'afo', name: 'Gestão Orçamentária e Financeira (AFO)', priority: 'Máxima', meta: '8 questões · peso 1,2 = 9,6 pts',
+          shortcut: { label: 'Abrir Resumo AFO', subtab: 'afo', btnClass: 'btn-primary' },
+          topics: [
+            'OGU e OAM / Autonomia do BCB',
+            'PPA, LDO e LOA (prazos e funções)',
+            'Princípios e ciclo orçamentário',
+            'Créditos adicionais (suplementar, especial, extraordinário)',
+            'Estágios da despesa (empenho, liquidação, pagamento)',
+            'Restos a pagar, DEA e suprimento de fundos',
+            'Lei nº 14.133/2021 (PCA, ETP, TR, contratos)',
+            'Noções de contabilidade pública',
+            'LRF (LC nº 101/2000), limites e relatórios',
+            'Controles internos, governança e compliance'
+          ]
+        },
+        {
+          id: 'direito', name: 'Direito Constitucional e Administrativo', priority: 'Alta', meta: '10 questões · peso 1,2 = 12,0 pts',
+          topics: [
+            'Princípios e direitos fundamentais (CF/88)',
+            'Administração Pública e servidores (art. 37–41)',
+            'Poderes da União',
+            'Atos administrativos (requisitos, atributos, invalidação)',
+            'Lei nº 8.112/1990: provimento e vacância',
+            'Lei nº 8.112/1990: direitos, vantagens e regime disciplinar',
+            'Lei nº 8.112/1990: seguridade social do servidor'
+          ]
+        },
+        {
+          id: 'portugues', name: 'Língua Portuguesa', priority: 'Alta', meta: '10 questões · peso 1,0 = 10,0 pts',
+          topics: [
+            'Compreensão e interpretação de textos (FGV)',
+            'Ortografia, coesão e coerência',
+            'Classes de palavras e tempos verbais',
+            'Coordenação, subordinação e pontuação',
+            'Concordância, regência e crase',
+            'Colocação pronominal e reescrita de frases'
+          ]
+        },
+        {
+          id: 'gestao-pub', name: 'Gestão Pública', priority: 'Alta', meta: '8 questões · peso 1,2 = 9,6 pts',
+          topics: [
+            'Estado, Governo e Sociedade',
+            'Administração estratégica',
+            'Departamentalização, descentralização e desconcentração',
+            'Atendimento ao cidadão e comunicação',
+            'Trabalho em equipe e gestão de conflitos',
+            'Governança na gestão pública'
+          ]
+        },
+        {
+          id: 'gestao-pes', name: 'Gestão de Pessoas', priority: 'Média', meta: '8 questões · peso 1,2 = 9,6 pts',
+          topics: [
+            'Modelos: patrimonialista, burocrático e gerencial',
+            'Recrutamento e seleção',
+            'Benefícios, higiene, segurança e QVT',
+            'Avaliação de desempenho e feedback',
+            'Treinamento, desenvolvimento e educação (TD&E)',
+            'Sistemas de informações de RH'
+          ]
+        },
+        {
+          id: 'logistica', name: 'Gestão Logística e Patrimonial', priority: 'Média', meta: '8 questões · peso 1,2 = 9,6 pts',
+          topics: [
+            'Previsão de demanda, estoque de segurança e ponto de pedido',
+            'Classificação ABC e inventário físico',
+            'Compras, pregão eletrônico e registro de preços',
+            'Ativo imobilizado: tombamento, depreciação e baixa',
+            'Manutenção preventiva, corretiva e preditiva',
+            'Protocolo, arquivamento e tabela de temporalidade'
+          ]
+        },
+        {
+          id: 'seguranca', name: 'Segurança Institucional', priority: 'Média', meta: '8 questões · peso 1,2 = 9,6 pts',
+          shortcut: { label: 'Abrir Guia TI + Segurança', subtab: 'tiseg', btnClass: 'btn-indigo' },
+          topics: [
+            'Riscos operacionais: ativos, ameaças e vulnerabilidades',
+            'Continuidade de negócios (RTO/RPO) e crises',
+            'Prevenção de fraudes e delitos internos',
+            'Inteligência competitiva / corporativa',
+            'Segurança da informação e comportamento seguro'
+          ]
+        },
+        {
+          id: 'rlm', name: 'Raciocínio Lógico Matemático', priority: 'Média', meta: '6 questões · peso 1,0 = 6,0 pts',
+          topics: [
+            'Lógica proposicional e tabelas-verdade',
+            'Equivalência, negação (De Morgan) e argumentação',
+            'Análise combinatória e probabilidade',
+            'Conjuntos e estatística básica',
+            'Juros simples/compostos e descontos',
+            'Sistemas de amortização (SAC, Price, SAM)',
+            'Fluxo de caixa: VP, VF, VPL, TIR e payback'
+          ]
+        },
+        {
+          id: 'ti', name: 'Letramento em Tecnologia', priority: 'Baixa', meta: '10 questões · peso 1,0 = 10,0 pts',
+          shortcut: { label: 'Abrir Guia TI + Segurança', subtab: 'tiseg', btnClass: 'btn-indigo' },
+          topics: [
+            'Banco de dados, modelagem ER, chaves e normalização',
+            'SQL básico e Relacional vs NoSQL',
+            'Segurança: tríade CID, MFA e biometria',
+            'Ameaças (malware, ransomware, phishing) e backup',
+            'LGPD (Lei nº 13.709/2018)',
+            'IA, ML, Deep Learning e LLMs/prompts',
+            'Alucinações, vieses, ética e supervisão humana'
+          ]
+        },
+        {
+          id: 'cidadania', name: 'Cidadania', priority: 'Baixa', meta: '4 questões · peso 1,0 = 4,0 pts',
+          topics: [
+            'Ética, moral, valores e democracia',
+            'Decreto nº 1.171/1994 (Código de Ética)',
+            'Lei nº 8.112/1990 (regime disciplinar)',
+            'Lei nº 8.429/1992 (Improbidade Administrativa)'
+          ]
+        }
+      ];
+
+      const AFO_QUIZ = [
+        {
+          q: '1. Durante a execução orçamentária do BCB, um servidor atesta que uma empresa de TI entregou corretamente o serviço contratado, conferindo nota fiscal e contrato. Esse estágio corresponde à:',
+          options: ['Fixação', 'Empenho', 'Liquidação', 'Suprimento de Fundos', 'Restos a Pagar Não Processados'],
+          answer: 2,
+          exp: 'A liquidação verifica o direito adquirido pelo credor com base nos documentos comprobatórios (atesto do serviço/bem entregue).'
+        },
+        {
+          q: '2. Determinado crédito adicional é aberto por Medida Provisória para atender a despesas urgentes e imprevisíveis (calamidade pública), sem indicação prévia de fonte. Trata-se de crédito:',
+          options: ['Suplementar', 'Especial', 'Ordinário', 'Extraordinário', 'Global'],
+          answer: 3,
+          exp: 'Créditos extraordinários atendem despesas imprevisíveis e urgentes, abertos por MP na União e sem exigência prévia de fonte.'
+        },
+        {
+          q: '3. Na Lei nº 14.133/2021, o primeiro documento do planejamento que evidencia o problema, analisa soluções do mercado e demonstra a viabilidade técnica e econômica é o:',
+          options: ['Termo de Referência (TR)', 'Estudo Técnico Preliminar (ETP)', 'Relatório de Gestão Fiscal (RGF)', 'Plano Plurianual (PPA)', 'Empenho Estimativo'],
+          answer: 1,
+          exp: 'O ETP (Estudo Técnico Preliminar) embasa o Termo de Referência (TR) demonstrando viabilidade técnica e econômica.'
+        },
+        {
+          q: '4. Uma despesa empenhada em 2026 foi liquidada em 20/12/2026, mas não foi paga até 31/12/2026. Essa obrigação será inscrita como:',
+          options: ['Restos a Pagar Processados', 'Restos a Pagar Não Processados', 'Despesa de Exercício Anterior (DEA)', 'Crédito Especial', 'OAM'],
+          answer: 0,
+          exp: 'Despesas empenhadas e liquidadas, mas não pagas até 31/12, são inscritas em Restos a Pagar Processados.'
+        }
+      ];
+
+      const TISEG_QUIZ = [
+        {
+          q: '1. Para armazenar perfis com atributos variáveis e alta escalabilidade horizontal, sem exigir esquema rígido de tabelas e JOINs, o tipo de banco mais indicado é:',
+          options: ['Relacional (SQL) em 3FN', 'Não relacional (NoSQL)', 'Banco hierárquico', 'Planilha com chave estrangeira', 'SGBD com integridade referencial rígida'],
+          answer: 1,
+          exp: 'Bancos NoSQL oferecem esquema flexível e excelente escalabilidade horizontal para dados semiestruturados ou variáveis.'
+        },
+        {
+          q: '2. Um ataque criptografa os arquivos de um servidor e exige pagamento em criptomoedas para liberar a chave. Esse ataque é classificado como:',
+          options: ['Phishing', 'DDoS', 'Ransomware', 'SQL Injection', 'Engenharia Reversa'],
+          answer: 2,
+          exp: 'O Ransomware sequestra dados/sistemas via criptografia e exige resgate, afetando principalmente a disponibilidade.'
+        },
+        {
+          q: '3. Na LGPD (Lei nº 13.709/2018), o princípio que limita o tratamento ao mínimo necessário para a realização de suas finalidades é o da:',
+          options: ['Adequação', 'Necessidade', 'Transparência', 'Responsabilização', 'Não discriminação'],
+          answer: 1,
+          exp: 'O princípio da necessidade (minimização de dados) exige limitar a coleta ao mínimo necessário.'
+        },
+        {
+          q: '4. Um LLM resume um processo e inventa um artigo de lei inexistente com tom convincente. Esse fenômeno é chamado de:',
+          options: ['Overfitting', 'Alucinação', 'Clustering', 'Normalização', 'MFA'],
+          answer: 1,
+          exp: 'Alucinação ocorre quando uma IA generativa produz informações falsas ou inventadas apresentadas como fatos reais.'
+        },
+        {
+          q: '5. Em continuidade de negócios, a métrica que define o tempo máximo tolerável que um sistema pode ficar indisponível após um incidente é o:',
+          options: ['RPO (Recovery Point Objective)', 'RTO (Recovery Time Objective)', 'MFA', 'RGF', 'Patching'],
+          answer: 1,
+          exp: 'O RTO define o tempo máximo tolerável de parada; o RPO refere-se à perda máxima tolerável de dados (em tempo).'
+        }
+      ];
+
+      // ================= STATE =================
+      function defaultState() {
+        return {
+          theme: 'light',
+          cycleDone: {},
+          syllabusDone: {},
+          studyLogs: [],
+          essays: [],
+          library: []
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          return {
+            theme: parsed.theme === 'dark' ? 'dark' : 'light',
+            cycleDone: parsed.cycleDone && typeof parsed.cycleDone === 'object' ? parsed.cycleDone : {},
+            syllabusDone: parsed.syllabusDone && typeof parsed.syllabusDone === 'object' ? parsed.syllabusDone : {},
+            studyLogs: Array.isArray(parsed.studyLogs) ? parsed.studyLogs : [],
+            essays: Array.isArray(parsed.essays) ? parsed.essays : [],
+            library: Array.isArray(parsed.library) ? parsed.library : []
+          };
+        } catch (err) {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Não foi possível salvar no navegador.');
+        }
+      }
+
+      let state = loadState();
+      let hoursChart = null;
+      let pointsChart = null;
+      const quizAnswers = { afo: {}, tiseg: {} };
+
+      // ================= HELPERS =================
+      function getLocalISODate(date = new Date()) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getCurrentWeekRange(now = new Date()) {
+        const day = now.getDay(); // 0 = Sun, 1 = Mon ... 6 = Sat
+        const diffToMonday = day === 0 ? -6 : 1 - day;
+        const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
+        const end = new Date(start.getFullYear(), start.getMonth(), start.getDate() + 6);
+        return {
+          startISO: getLocalISODate(start),
+          endISO: getLocalISODate(end)
+        };
+      }
+
+      function getSavedApiKey() {
+        try {
+          return (localStorage.getItem(GEMINI_KEY_STORAGE) || '').trim();
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function formatMinutes(min) {
+        const h = Math.floor(min / 60);
+        const m = min % 60;
+        return `${h}h${String(m).padStart(2, '0')}`;
+      }
+
+      function formatDateBR(iso) {
+        if (!iso || !iso.includes('-')) return iso || '—';
+        const [y, m, d] = iso.split('-');
+        return `${d}/${m}/${y}`;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => el.classList.remove('show'), 2500);
+      }
+
+      function priorityClass(p) {
+        if (p === 'Máxima') return 'badge-max';
+        if (p === 'Alta') return 'badge-high';
+        if (p === 'Média') return 'badge-med';
+        return 'badge-low';
+      }
+
+      // ================= THEME =================
+      function applyTheme() {
+        const isDark = state.theme === 'dark';
+        document.documentElement.classList.toggle('dark', isDark);
+        document.getElementById('theme-icon').textContent = isDark ? '☀️' : '🌙';
+        document.getElementById('theme-label').textContent = isDark ? 'Claro' : 'Escuro';
+        updateCharts();
+      }
+
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        saveState();
+        applyTheme();
+      });
+
+      // ================= COUNTDOWN & BANNER =================
+      function updateCountdown() {
+        const now = new Date();
+        const exam = new Date('2027-04-11T08:00:00-03:00');
+        const diffDays = Math.ceil((exam - now) / (1000 * 60 * 60 * 24));
+        const badge = document.getElementById('countdown-badge');
+        badge.textContent = diffDays > 0 ? `⏳ Faltam ${diffDays} dias · Prova 11/04/2027` : '🎯 Dia da Prova!';
+
+        const regStart = new Date('2027-01-04T16:00:00-03:00');
+        const regEnd = new Date('2027-02-04T18:00:00-03:00');
+        const statusEl = document.getElementById('registration-status');
+        if (now < regStart) {
+          statusEl.textContent = 'Aguardando abertura das inscrições';
+        } else if (now <= regEnd) {
+          statusEl.textContent = '🟢 Inscrições ABERTAS!';
+        } else {
+          statusEl.textContent = 'Inscrições encerradas';
+        }
+      }
+
+      // ================= TABS =================
+      function switchTab(target) {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === target));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === `tab-${target}`));
+        if (target === 'overview') {
+          setTimeout(updateCharts, 50);
+        }
+      }
+
+      function switchSubtab(target) {
+        document.querySelectorAll('.subtab-btn').forEach(b => b.classList.toggle('active', b.dataset.subtab === target));
+        document.querySelectorAll('.subtab-panel').forEach(p => p.classList.toggle('active', p.id === `subtab-${target}`));
+        document.getElementById('syllabus-filters').classList.toggle('hidden', target !== 'checklist');
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('.subtab-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchSubtab(btn.dataset.subtab));
+      });
+
+      const shortcutToLibrary = document.getElementById('shortcut-to-library');
+      if (shortcutToLibrary) {
+        shortcutToLibrary.addEventListener('click', () => {
+          switchTab('library');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      // ================= LOGS & ESSAYS =================
+      function populateSubjectSelect() {
+        const sel = document.getElementById('st-subject');
+        sel.innerHTML = SUBJECTS.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join('') +
+          '<option value="Redação (Discursiva)">Redação (Discursiva)</option>';
+      }
+
+      function setDefaultDates() {
+        const today = getLocalISODate();
+        document.getElementById('st-date').value = today;
+        document.getElementById('es-date').value = today;
+      }
+
+      function renderStudyLogs() {
+        const tbody = document.getElementById('study-tbody');
+        document.getElementById('study-count-badge').textContent = `${state.studyLogs.length} ${state.studyLogs.length === 1 ? 'sessão' : 'sessões'}`;
+        if (state.studyLogs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="empty-state">Nenhuma sessão registrada ainda.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = state.studyLogs.map((log, idx) => `
+          <tr>
+            <td style="white-space:nowrap;">${formatDateBR(log.date)}</td>
+            <td><strong>${escapeHtml(log.subject)}</strong></td>
+            <td style="white-space:nowrap;">${formatMinutes(Number(log.minutes) || 0)}</td>
+            <td>${Number(log.questions) || 0}</td>
+            <td>${Number(log.correct) || 0}</td>
+            <td>${escapeHtml(log.notes || '—')}</td>
+            <td><button type="button" class="btn btn-danger btn-sm del-study" data-idx="${idx}">Excluir</button></td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('.del-study').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.studyLogs.splice(Number(btn.dataset.idx), 1);
+            saveState();
+            renderStudyLogs();
+            updateKPIs();
+            updateCharts();
+            showToast('Sessão removida.');
+          });
+        });
+      }
+
+      function renderEssays() {
+        const tbody = document.getElementById('essay-tbody');
+        if (state.essays.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Nenhuma redação registrada ainda.</td></tr>';
+          document.getElementById('essay-avg-badge').textContent = 'Média: —';
+          return;
+        }
+        const avg = state.essays.reduce((sum, e) => sum + (Number(e.score) || 0), 0) / state.essays.length;
+        document.getElementById('essay-avg-badge').textContent = `Média: ${avg.toFixed(1)} / 60`;
+
+        tbody.innerHTML = state.essays.map((e, idx) => `
+          <tr>
+            <td style="white-space:nowrap;">${formatDateBR(e.date)}</td>
+            <td><strong>${escapeHtml(e.theme)}</strong></td>
+            <td>${Number(e.lines) || 0}</td>
+            <td style="white-space:nowrap;"><strong>${Number(e.score).toFixed(1)}</strong></td>
+            <td>${escapeHtml(e.notes || '—')}</td>
+            <td><button type="button" class="btn btn-danger btn-sm del-essay" data-idx="${idx}">Excluir</button></td>
+          </tr>
+        `).join('');
+
+        tbody.querySelectorAll('.del-essay').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.essays.splice(Number(btn.dataset.idx), 1);
+            saveState();
+            renderEssays();
+            updateKPIs();
+            showToast('Redação removida.');
+          });
+        });
+      }
+
+      document.getElementById('study-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const minutes = Number(document.getElementById('st-minutes').value) || 0;
+        const questions = Number(document.getElementById('st-questions').value) || 0;
+        const correct = Number(document.getElementById('st-correct').value) || 0;
+        if (correct > questions) {
+          showToast('Acertos não podem ser maiores que questões feitas.');
+          return;
+        }
+        state.studyLogs.unshift({
+          date: document.getElementById('st-date').value,
+          subject: document.getElementById('st-subject').value,
+          minutes,
+          questions,
+          correct,
+          notes: document.getElementById('st-notes').value.trim()
+        });
+        saveState();
+        e.target.reset();
+        setDefaultDates();
+        renderStudyLogs();
+        updateKPIs();
+        updateCharts();
+        showToast('Sessão registrada!');
+      });
+
+      document.getElementById('essay-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.essays.unshift({
+          date: document.getElementById('es-date').value,
+          lines: Number(document.getElementById('es-lines').value) || 0,
+          theme: document.getElementById('es-theme').value.trim(),
+          score: Number(document.getElementById('es-score').value) || 0,
+          notes: document.getElementById('es-notes').value.trim()
+        });
+        saveState();
+        e.target.reset();
+        setDefaultDates();
+        renderEssays();
+        updateKPIs();
+        showToast('Redação registrada!');
+      });
+
+      // ================= BACKUP EXPORT / IMPORT =================
+      document.getElementById('export-btn').addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `backup_bcb_tecnico_${getLocalISODate()}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showToast('Backup JSON exportado!');
+        } catch (err) {
+          showToast('Erro ao exportar backup.');
+        }
+      });
+
+      document.getElementById('import-input').addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!parsed || typeof parsed !== 'object') throw new Error('JSON inválido');
+          state = {
+            theme: parsed.theme === 'dark' ? 'dark' : 'light',
+            cycleDone: parsed.cycleDone && typeof parsed.cycleDone === 'object' ? parsed.cycleDone : {},
+            syllabusDone: parsed.syllabusDone && typeof parsed.syllabusDone === 'object' ? parsed.syllabusDone : {},
+            studyLogs: Array.isArray(parsed.studyLogs) ? parsed.studyLogs : [],
+            essays: Array.isArray(parsed.essays) ? parsed.essays : [],
+            library: Array.isArray(parsed.library) ? parsed.library : []
+          };
+          saveState();
+          applyTheme();
+          renderCycle();
+          renderSyllabus();
+          renderStudyLogs();
+          renderEssays();
+          renderLibrary();
+          updateKPIs();
+          updateCharts();
+          showToast('Backup importado com sucesso!');
+        } catch (err) {
+          showToast('Arquivo de backup inválido.');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      // Custom confirmation modal (avoids native confirm())
+      let confirmActionCallback = null;
+      function openConfirmModal(title, message, onConfirm) {
+        confirmActionCallback = onConfirm;
+        document.getElementById('confirm-modal-title').textContent = title;
+        document.getElementById('confirm-modal-msg').textContent = message;
+        document.getElementById('confirm-modal').classList.add('open');
+      }
+
+      function closeConfirmModal() {
+        document.getElementById('confirm-modal').classList.remove('open');
+        confirmActionCallback = null;
+      }
+
+      document.getElementById('confirm-modal-close').addEventListener('click', closeConfirmModal);
+      document.getElementById('confirm-modal-cancel').addEventListener('click', closeConfirmModal);
+      document.getElementById('confirm-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'confirm-modal') closeConfirmModal();
+      });
+      document.getElementById('confirm-modal-ok').addEventListener('click', () => {
+        const cb = confirmActionCallback;
+        closeConfirmModal();
+        if (typeof cb === 'function') cb();
+      });
+
+      document.getElementById('reset-all-btn').addEventListener('click', () => {
+        openConfirmModal(
+          'Zerar todos os dados?',
+          'Tem certeza que deseja apagar TODOS os dados salvos (edital, ciclo semanal, sessões de estudo, redações e biblioteca de resumos)?',
+          () => {
+            state = defaultState();
+            saveState();
+            applyTheme();
+            renderCycle();
+            renderSyllabus();
+            renderStudyLogs();
+            renderEssays();
+            renderLibrary();
+            updateKPIs();
+            updateCharts();
+            showToast('Todos os dados foram zerados.');
+          }
+        );
+      });
+
+      // ================= KPIs & CHARTS =================
+      function updateKPIs() {
+        const totalTopics = SUBJECTS.reduce((sum, s) => sum + s.topics.length, 0);
+        const doneTopics = Object.values(state.syllabusDone).filter(Boolean).length;
+        const pct = totalTopics > 0 ? Math.round((doneTopics / totalTopics) * 100) : 0;
+        document.getElementById('kpi-syllabus').textContent = `${pct}%`;
+        document.getElementById('kpi-syllabus-sub').textContent = `${doneTopics} de ${totalTopics} tópicos`;
+
+        // Sync weekly logged hours vs cycle checked hours
+        const { startISO, endISO } = getCurrentWeekRange();
+        const loggedWeekMin = state.studyLogs.reduce((sum, l) => {
+          if (l.date && l.date >= startISO && l.date <= endISO) {
+            return sum + (Number(l.minutes) || 0);
+          }
+          return sum;
+        }, 0);
+        const totalLoggedMin = state.studyLogs.reduce((sum, l) => sum + (Number(l.minutes) || 0), 0);
+
+        let doneCycleMin = 0;
+        CYCLE_DAYS.forEach(day => {
+          day.tasks.forEach(task => {
+            if (!task.isGym && state.cycleDone[task.id]) doneCycleMin += task.minutes;
+          });
+        });
+
+        const hoursDisplayMin = loggedWeekMin > 0 ? loggedWeekMin : doneCycleMin;
+        document.getElementById('kpi-hours').textContent = formatMinutes(hoursDisplayMin);
+        document.getElementById('kpi-hours-sub').textContent =
+          `Meta 17h30 · Ciclo: ${formatMinutes(doneCycleMin)} · Log sem.: ${formatMinutes(loggedWeekMin)}`;
+
+        const chartSub = document.getElementById('hours-chart-sub');
+        if (chartSub) {
+          chartSub.textContent = state.studyLogs.length > 0
+            ? `Acumulado: ${formatMinutes(totalLoggedMin)} em ${state.studyLogs.length} ${state.studyLogs.length === 1 ? 'sessão' : 'sessões'} (Semana atual: ${formatMinutes(loggedWeekMin)})`
+            : 'Total acumulado pelos registros da aba Registro & Redações';
+        }
+
+        const totalQ = state.studyLogs.reduce((sum, l) => sum + (Number(l.questions) || 0), 0);
+        const totalC = state.studyLogs.reduce((sum, l) => sum + (Number(l.correct) || 0), 0);
+        document.getElementById('kpi-accuracy').textContent = totalQ > 0 ? `${Math.round((totalC / totalQ) * 100)}%` : '—';
+        document.getElementById('kpi-accuracy-sub').textContent = `${totalQ} questões feitas`;
+
+        if (state.essays.length > 0) {
+          const avg = state.essays.reduce((sum, e) => sum + (Number(e.score) || 0), 0) / state.essays.length;
+          document.getElementById('kpi-essay').textContent = `${avg.toFixed(1)}`;
+          document.getElementById('kpi-essay-sub').textContent = `${state.essays.length} ${state.essays.length === 1 ? 'redação' : 'redações'} (mín. 30)`;
+        } else {
+          document.getElementById('kpi-essay').textContent = '—';
+          document.getElementById('kpi-essay-sub').textContent = 'Meta mín.: 30 / 60 pts';
+        }
+      }
+
+      function updateCharts() {
+        if (typeof Chart === 'undefined') return;
+        const isDark = state.theme === 'dark';
+        const textColor = isDark ? '#d1d5db' : '#374151';
+        const gridColor = isDark ? 'rgba(156,163,175,0.16)' : 'rgba(17,24,39,0.08)';
+
+        // Bar chart: Hours by subject
+        const hoursMap = {};
+        state.studyLogs.forEach(log => {
+          const shortName = log.subject.length > 22 ? log.subject.slice(0, 22) + '…' : log.subject;
+          hoursMap[shortName] = (hoursMap[shortName] || 0) + (Number(log.minutes) || 0) / 60;
+        });
+
+        const barLabels = Object.keys(hoursMap).length > 0 ? Object.keys(hoursMap) : ['Sem registros'];
+        const barValues = Object.keys(hoursMap).length > 0 ? Object.values(hoursMap).map(v => Number(v.toFixed(2))) : [0];
+
+        const hoursCanvas = document.getElementById('hoursChart');
+        if (hoursChart) hoursChart.destroy();
+        hoursChart = new Chart(hoursCanvas, {
+          type: 'bar',
+          data: {
+            labels: barLabels,
+            datasets: [{
+              label: 'Horas estudadas',
+              data: barValues,
+              backgroundColor: isDark ? '#9ca3af' : '#374151',
+              borderRadius: 6
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false }
+            },
+            scales: {
+              x: { ticks: { color: textColor, font: { size: 11 } }, grid: { display: false } },
+              y: { beginAtZero: true, ticks: { color: textColor }, grid: { color: gridColor } }
+            }
+          }
+        });
+
+        // Doughnut chart: Exam points distribution
+        const pointsCanvas = document.getElementById('pointsChart');
+        if (pointsChart) pointsChart.destroy();
+        pointsChart = new Chart(pointsCanvas, {
+          type: 'doughnut',
+          data: {
+            labels: ['Discursiva (Redação)', 'Conhec. Específicos', 'Conhec. Gerais'],
+            datasets: [{
+              data: [60, 60, 30],
+              backgroundColor: isDark
+                ? ['#e5e7eb', '#9ca3af', '#4b5563']
+                : ['#1f2937', '#6b7280', '#cbd5e1'],
+              borderWidth: 2,
+              borderColor: isDark ? '#161920' : '#ffffff'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: {
+                position: 'bottom',
+                labels: { color: textColor, padding: 14, font: { size: 12 } }
+              }
+            }
+          }
+        });
+      }
+
+      // ================= APOSTILAS & RESUMOS (LIBRARY + PDF.JS + GEMINI) =================
+      const STYLE_LABELS = {
+        executivo: 'Resumo Executivo em Tópicos',
+        fgv: 'Pontos de Prova / Pegadinhas FGV',
+        flashcards: 'Flashcards Pergunta & Resposta'
+      };
+
+      let activeModalItemId = null;
+
+      if (typeof pdfjsLib !== 'undefined' && pdfjsLib.GlobalWorkerOptions) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+
+      function populateLibrarySelects() {
+        const subjectOptions = SUBJECTS.map(s => `<option value="${escapeHtml(s.name)}">${escapeHtml(s.name)}</option>`).join('') +
+          '<option value="Redação (Discursiva)">Redação (Discursiva)</option>';
+        document.getElementById('lib-subject').innerHTML = subjectOptions;
+        document.getElementById('lib-filter-subject').innerHTML = '<option value="Todas">Matéria: Todas</option>' + subjectOptions;
+      }
+
+      function formatFileSize(bytes) {
+        if (!bytes || bytes <= 0) return 'Texto';
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+        return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+      }
+
+      function setLibStatus(title, msg, pct, variant = 'info') {
+        const box = document.getElementById('lib-status');
+        box.className = `status-box show ${variant}`;
+        document.getElementById('lib-status-title').textContent = title;
+        document.getElementById('lib-status-msg').textContent = msg;
+        document.getElementById('lib-status-pct').textContent = `${pct}%`;
+        document.getElementById('lib-status-bar').style.width = `${pct}%`;
+      }
+
+      function copyTextToClipboard(text) {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('Resumo copiado para a área de transferência!');
+        } catch (err) {
+          showToast('Não foi possível copiar o texto.');
+        }
+      }
+
+      function renderMarkdownSafe(md) {
+        const lines = String(md || '').split(/\r?\n/);
+        let html = '';
+        let inList = false;
+
+        lines.forEach(rawLine => {
+          const line = rawLine.trim();
+          if (!line) {
+            if (inList) {
+              html += '</ul>';
+              inList = false;
+            }
+            return;
+          }
+          const formatted = escapeHtml(line)
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/`([^`]+)`/g, '<code>$1</code>');
+
+          if (/^#{1,4}\s+/.test(line)) {
+            if (inList) {
+              html += '</ul>';
+              inList = false;
+            }
+            html += `<h4>${formatted.replace(/^#{1,4}\s+/, '')}</h4>`;
+          } else if (/^[-*•]\s+/.test(line) || /^\d+[.)]\s+/.test(line)) {
+            if (!inList) {
+              html += '<ul>';
+              inList = true;
+            }
+            html += `<li>${formatted.replace(/^([-*•]|\d+[.)])\s+/, '')}</li>`;
+          } else {
+            if (inList) {
+              html += '</ul>';
+              inList = false;
+            }
+            html += `<p>${formatted}</p>`;
+          }
+        });
+
+        if (inList) html += '</ul>';
+        return html || '<p>Sem conteúdo disponível.</p>';
+      }
+
+      async function extractTextFromFile(file) {
+        const name = file.name.toLowerCase();
+        if (name.endsWith('.txt') || name.endsWith('.md')) {
+          setLibStatus('Lendo arquivo...', `Extraindo texto de ${file.name}`, 30, 'info');
+          const txt = await file.text();
+          return txt.trim();
+        }
+        if (name.endsWith('.pdf') || file.type === 'application/pdf') {
+          if (typeof pdfjsLib === 'undefined') {
+            throw new Error('Biblioteca pdf.js não carregada. Verifique sua conexão.');
+          }
+          const arrayBuffer = await file.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+          const totalPages = pdf.numPages;
+          const maxPages = Math.min(totalPages, 40);
+          let fullText = '';
+
+          for (let p = 1; p <= maxPages; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            const pageText = content.items.map(it => it.str).join(' ');
+            fullText += `\n\n[Página ${p}]\n${pageText}`;
+            const pct = Math.round(15 + (p / maxPages) * 40);
+            setLibStatus('Extraindo texto do PDF...', `Lendo página ${p} de ${maxPages}${totalPages > maxPages ? ` (de ${totalPages} páginas)` : ''}`, pct, 'info');
+          }
+          return fullText.trim();
+        }
+        throw new Error('Formato não suportado. Envie arquivos .pdf, .txt ou .md.');
+      }
+
+      function generateLocalExtractiveSummary(rawText, subject, styleKey) {
+        const clean = String(rawText || '').replace(/\s+/g, ' ').trim();
+        const sentences = clean
+          .split(/(?<=[.!?])\s+/)
+          .map(s => s.trim())
+          .filter(s => s.length >= 25);
+
+        const keyTerms = clean.match(/\b(Lei\s+n?[º°]?\s*[\d./-]+|Art\.\s*\d+[º°]?|Decreto\s+n?[º°]?\s*[\d./-]+|LC\s+n?[º°]?\s*[\d./-]+|PPA|LDO|LOA|OGU|OAM|LRF|LGPD|SQL|NoSQL|MFA|RTO|RPO|ETP|PCA|TR|CID|\d+\s*(?:dias|meses|anos|horas|%))/gi) || [];
+        const uniqueTerms = [...new Set(keyTerms.map(t => t.trim()))].slice(0, 12);
+
+        const coreIdea = sentences.slice(0, 2).join(' ') || clean.slice(0, 260);
+        const bullets = (sentences.slice(0, 6).length ? sentences.slice(0, 6) : [clean.slice(0, 220)])
+          .map(s => `- ${s.slice(0, 240)}`);
+
+        const termsBlock = uniqueTerms.length
+          ? uniqueTerms.map(t => `- **${t}** — revise o conceito/prazo exato no material original.`).join('\n')
+          : '- Nenhum prazo ou artigo explícito identificado no trecho. Destaque os termos-chave ao revisar.';
+
+        return [
+          `## 1. Ideia Central (${subject})`,
+          `${coreIdea}`,
+          '',
+          `## 2. Tópicos-Chave (${STYLE_LABELS[styleKey] || 'Resumo Executivo'})`,
+          ...bullets,
+          '',
+          '## 3. Conceitos, Prazos e Artigos de Lei para Memorizar',
+          termsBlock,
+          '',
+          '## 4. Pontos de Atenção estilo FGV',
+          '- A FGV costuma cobrar **situações hipotéticas** e trocar termos parecidos (ex.: anulação x revogação, liquidação x empenho, RTO x RPO).',
+          '- Fique atento às **exceções** e palavras restritivas como *sempre*, *nunca*, *exclusivamente* e *independentemente*.',
+          '',
+          '## 5. 3 Mini-questões de Fixação (com gabarito)',
+          '1. Qual é a ideia principal apresentada no material de **' + subject + '**?\n   - *Gabarito:* ' + (coreIdea.slice(0, 140) || 'Revise a seção 1.'),
+          '2. Cite dois conceitos, leis ou prazos mencionados no texto que podem virar questão.\n   - *Gabarito:* ' + (uniqueTerms.slice(0, 2).join(' e ') || 'Destaque os dois termos mais repetidos do material.'),
+          '3. Como a banca FGV normalmente cobra este conteúdo?\n   - *Gabarito:* Por meio de casos práticos, comparação de conceitos e exceções previstas em lei.',
+          '',
+          '*Nota: resumo gerado localmente em modo offline (fallback extrativo), pois a API Gemini não respondeu.*'
+        ].join('\n');
+      }
+
+      async function generateGeminiSummary(rawText, subject, styleKey, title) {
+        const excerpt = String(rawText || '').slice(0, 18000);
+        const styleDesc = STYLE_LABELS[styleKey] || 'Resumo Executivo em Tópicos';
+        const systemPrompt = `Você é um professor especialista em concursos públicos da banca FGV, preparando um aluno que trabalha das 8h às 18h para o cargo de Técnico do Banco Central do Brasil (Edital nº 02/2026). Gere um resumo em Markdown claro, objetivo e direto ao ponto, sempre em português do Brasil.`;
+
+        const userPrompt = `Analise o material "${title}" da matéria "${subject}" no estilo "${styleDesc}" e estruture EXATAMENTE nestas 5 seções com títulos "## ":
+## 1. Ideia Central
+## 2. Tópicos-Chave em Bullets
+## 3. Conceitos, Prazos e Artigos de Lei para Memorizar
+## 4. Pontos de Atenção estilo FGV
+## 5. 3 Mini-questões de Fixação (com gabarito)
+
+Texto do material:
+${excerpt}`;
+
+        const apiKey = getSavedApiKey() || "";
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [{ parts: [{ text: userPrompt }] }],
+          systemInstruction: { parts: [{ text: systemPrompt }] }
+        };
+
+        const delays = [1000, 2000, 4000];
+        let lastErr = null;
+        for (let attempt = 0; attempt <= delays.length; attempt++) {
+          try {
+            const response = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            const result = await response.json();
+            const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (text && text.trim()) return { text: text.trim(), source: 'gemini' };
+            throw new Error('Resposta vazia da API');
+          } catch (err) {
+            lastErr = err;
+            if (attempt < delays.length) {
+              await new Promise(res => setTimeout(res, delays[attempt]));
+            }
+          }
+        }
+        throw lastErr || new Error('Falha ao conectar com a API Gemini');
+      }
+
+      async function processMaterial({ title, rawText, subject, styleKey, fileType, fileSize, existingId = null }) {
+        if (!rawText || rawText.trim().length < 20) {
+          setLibStatus('Texto insuficiente', 'O arquivo não possui texto legível suficiente (PDF escaneado como imagem não é suportado sem OCR).', 100, 'warn');
+          return;
+        }
+
+        setLibStatus('Gerando resumo otimizado...', 'Analisando o conteúdo para criar tópicos, pontos FGV e mini-questões...', 70, 'info');
+
+        let summaryText = '';
+        let source = 'gemini';
+        try {
+          const res = await generateGeminiSummary(rawText, subject, styleKey, title);
+          summaryText = res.text;
+          source = res.source;
+        } catch (err) {
+          summaryText = generateLocalExtractiveSummary(rawText, subject, styleKey);
+          source = 'local';
+        }
+
+        const item = {
+          id: existingId || `lib_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          title,
+          subject,
+          styleKey,
+          fileType,
+          fileSize,
+          date: getLocalISODate(),
+          excerpt: rawText.slice(0, 12000),
+          summary: summaryText,
+          source
+        };
+
+        if (existingId) {
+          const idx = state.library.findIndex(x => x.id === existingId);
+          if (idx >= 0) state.library[idx] = item;
+        } else {
+          state.library.unshift(item);
+        }
+
+        saveState();
+        renderLibrary();
+
+        if (source === 'gemini') {
+          setLibStatus('Resumo concluído!', `"${title}" foi salvo na sua biblioteca com resumo gerado pela IA.`, 100, 'ok');
+          showToast('Resumo gerado e salvo!');
+        } else {
+          setLibStatus('Resumo local concluído (fallback)', `A API Gemini não respondeu; geramos um resumo extrativo local para "${title}" e salvamos na biblioteca.`, 100, 'warn');
+          showToast('Resumo local gerado (API indisponível).');
+        }
+      }
+
+      async function handleFileUpload(file) {
+        if (!file) return;
+        const subject = document.getElementById('lib-subject').value;
+        const styleKey = document.getElementById('lib-style').value;
+        const ext = file.name.split('.').pop().toUpperCase();
+
+        try {
+          setLibStatus('Iniciando leitura...', `Preparando ${file.name}...`, 10, 'info');
+          const text = await extractTextFromFile(file);
+          await processMaterial({
+            title: file.name,
+            rawText: text,
+            subject,
+            styleKey,
+            fileType: ext,
+            fileSize: file.size
+          });
+        } catch (err) {
+          setLibStatus('Erro ao ler arquivo', err.message || 'Falha na extração do arquivo.', 100, 'warn');
+        }
+      }
+
+      function renderLibrary() {
+        const container = document.getElementById('lib-container');
+        const badge = document.getElementById('lib-count-badge');
+        badge.textContent = `${state.library.length} ${state.library.length === 1 ? 'item na biblioteca' : 'itens na biblioteca'}`;
+
+        const query = document.getElementById('lib-search').value.trim().toLowerCase();
+        const filterSubj = document.getElementById('lib-filter-subject').value;
+
+        const filtered = state.library.filter(item => {
+          if (filterSubj !== 'Todas' && item.subject !== filterSubj) return false;
+          if (!query) return true;
+          return (
+            (item.title || '').toLowerCase().includes(query) ||
+            (item.subject || '').toLowerCase().includes(query) ||
+            (item.summary || '').toLowerCase().includes(query)
+          );
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="card empty-state" style="grid-column:1 / -1;">${state.library.length === 0 ? 'Sua biblioteca está vazia. Suba um arquivo PDF, TXT ou MD acima para gerar seu primeiro resumo automático.' : 'Nenhum resumo encontrado para o filtro aplicado.'}</div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map(item => {
+          const preview = escapeHtml(String(item.summary || '').replace(/[#*`]/g, '').slice(0, 180)) + '…';
+          const srcBadge = item.source === 'gemini'
+            ? '<span class="badge badge-low">IA Gemini</span>'
+            : '<span class="badge badge-high">Resumo Local</span>';
+          return `
+            <div class="lib-card">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                <h4 class="lib-card-title">${escapeHtml(item.title)}</h4>
+                <span class="badge badge-med">${escapeHtml(item.fileType || 'DOC')}</span>
+              </div>
+              <div class="lib-card-meta">
+                <span>${escapeHtml(item.subject)}</span>
+                <span>&middot;</span>
+                <span>${formatDateBR(item.date)}</span>
+                <span>&middot;</span>
+                <span>${formatFileSize(item.fileSize)}</span>
+                ${srcBadge}
+              </div>
+              <div class="lib-card-preview">${preview}</div>
+              <div class="lib-card-actions">
+                <button type="button" class="btn btn-primary btn-sm lib-open" data-id="${item.id}">Ler Resumo</button>
+                <button type="button" class="btn btn-secondary btn-sm lib-copy" data-id="${item.id}">Copiar</button>
+                <button type="button" class="btn btn-secondary btn-sm lib-dl" data-id="${item.id}">Baixar .md</button>
+                <button type="button" class="btn btn-danger btn-sm lib-del" data-id="${item.id}">Excluir</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.lib-open').forEach(btn => {
+          btn.addEventListener('click', () => openLibModal(btn.dataset.id));
+        });
+        container.querySelectorAll('.lib-copy').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = state.library.find(x => x.id === btn.dataset.id);
+            if (it) copyTextToClipboard(it.summary);
+          });
+        });
+        container.querySelectorAll('.lib-dl').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = state.library.find(x => x.id === btn.dataset.id);
+            if (it) downloadSummary(it);
+          });
+        });
+        container.querySelectorAll('.lib-del').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = state.library.findIndex(x => x.id === btn.dataset.id);
+            if (idx < 0) return;
+            state.library.splice(idx, 1);
+            saveState();
+            renderLibrary();
+            showToast('Item removido da biblioteca.');
+          });
+        });
+      }
+
+      function downloadSummary(item) {
+        const content = `# ${item.title}\n- Matéria: ${item.subject}\n- Estilo: ${STYLE_LABELS[item.styleKey] || item.styleKey}\n- Data: ${formatDateBR(item.date)}\n\n${item.summary}\n`;
+        const blob = new Blob([content], { type: 'text/markdown;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${item.title.replace(/\.[^.]+$/, '').replace(/[^\w-]+/g, '_')}_resumo.md`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Resumo baixado em .md!');
+      }
+
+      function openLibModal(id) {
+        const item = state.library.find(x => x.id === id);
+        if (!item) return;
+        activeModalItemId = id;
+        document.getElementById('lib-modal-title').textContent = item.title;
+        document.getElementById('lib-modal-meta').textContent = `${item.subject} · ${STYLE_LABELS[item.styleKey] || 'Resumo'} · ${formatDateBR(item.date)}`;
+        document.getElementById('lib-modal-body').innerHTML = renderMarkdownSafe(item.summary);
+        document.getElementById('lib-modal').classList.add('open');
+      }
+
+      function closeLibModal() {
+        document.getElementById('lib-modal').classList.remove('open');
+        activeModalItemId = null;
+      }
+
+      // Dropzone events
+      const dropzone = document.getElementById('lib-dropzone');
+      const fileInput = document.getElementById('lib-file-input');
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          fileInput.click();
+        }
+      });
+      dropzone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropzone.classList.add('dragover');
+      });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        const file = e.dataTransfer?.files?.[0];
+        if (file) handleFileUpload(file);
+      });
+      fileInput.addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (file) handleFileUpload(file);
+        e.target.value = '';
+      });
+
+      // Manual text summary
+      document.getElementById('lib-manual-btn').addEventListener('click', async () => {
+        const title = document.getElementById('lib-manual-title').value.trim() || 'Texto Colado';
+        const rawText = document.getElementById('lib-manual-text').value.trim();
+        const subject = document.getElementById('lib-subject').value;
+        const styleKey = document.getElementById('lib-style').value;
+        if (!rawText || rawText.length < 20) {
+          showToast('Cole pelo menos 20 caracteres para gerar o resumo.');
+          return;
+        }
+        await processMaterial({
+          title,
+          rawText,
+          subject,
+          styleKey,
+          fileType: 'TXT',
+          fileSize: rawText.length
+        });
+        document.getElementById('lib-manual-title').value = '';
+        document.getElementById('lib-manual-text').value = '';
+      });
+
+      // Filters
+      document.getElementById('lib-search').addEventListener('input', renderLibrary);
+      document.getElementById('lib-filter-subject').addEventListener('change', renderLibrary);
+
+      // Optional Gemini API Key UI
+      function refreshApiKeyUI() {
+        const key = getSavedApiKey();
+        const input = document.getElementById('gemini-api-key-input');
+        const badge = document.getElementById('api-key-status-badge');
+        if (input) input.value = key;
+        if (badge) {
+          badge.textContent = key ? 'Chave Própria Ativa' : 'Modo Padrão';
+          badge.className = key ? 'badge badge-med' : 'badge badge-low';
+        }
+      }
+
+      document.getElementById('gemini-key-toggle').addEventListener('click', () => {
+        const input = document.getElementById('gemini-api-key-input');
+        const btn = document.getElementById('gemini-key-toggle');
+        const isPwd = input.type === 'password';
+        input.type = isPwd ? 'text' : 'password';
+        btn.textContent = isPwd ? 'Ocultar' : 'Mostrar';
+      });
+
+      document.getElementById('gemini-key-save').addEventListener('click', () => {
+        const val = document.getElementById('gemini-api-key-input').value.trim();
+        try {
+          if (val) {
+            localStorage.setItem(GEMINI_KEY_STORAGE, val);
+            showToast('Chave API Gemini salva localmente.');
+          } else {
+            localStorage.removeItem(GEMINI_KEY_STORAGE);
+            showToast('Usando modo padrão (sem chave própria).');
+          }
+          refreshApiKeyUI();
+        } catch (err) {
+          showToast('Não foi possível salvar a chave.');
+        }
+      });
+
+      document.getElementById('gemini-key-clear').addEventListener('click', () => {
+        try {
+          localStorage.removeItem(GEMINI_KEY_STORAGE);
+        } catch (err) {}
+        refreshApiKeyUI();
+        showToast('Chave removida. Voltando ao modo padrão.');
+      });
+
+      // Modal buttons
+      document.getElementById('lib-modal-close').addEventListener('click', closeLibModal);
+      document.getElementById('lib-modal-done').addEventListener('click', closeLibModal);
+      document.getElementById('lib-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'lib-modal') closeLibModal();
+      });
+      document.getElementById('lib-modal-copy').addEventListener('click', () => {
+        const it = state.library.find(x => x.id === activeModalItemId);
+        if (it) copyTextToClipboard(it.summary);
+      });
+      document.getElementById('lib-modal-download').addEventListener('click', () => {
+        const it = state.library.find(x => x.id === activeModalItemId);
+        if (it) downloadSummary(it);
+      });
+      document.getElementById('lib-modal-regen').addEventListener('click', async () => {
+        const it = state.library.find(x => x.id === activeModalItemId);
+        if (!it) return;
+        closeLibModal();
+        await processMaterial({
+          title: it.title,
+          rawText: it.excerpt || it.summary,
+          subject: it.subject,
+          styleKey: document.getElementById('lib-style').value || it.styleKey,
+          fileType: it.fileType,
+          fileSize: it.fileSize,
+          existingId: it.id
+        });
+        openLibModal(it.id);
+      });
+
+      // ================= CYCLE =================
+      function updateCycleProgress() {
+        let totalStudyMin = 0;
+        let doneStudyMin = 0;
+        let doneGym = 0;
+
+        CYCLE_DAYS.forEach(day => {
+          day.tasks.forEach(task => {
+            if (task.isGym) {
+              if (state.cycleDone[task.id]) doneGym++;
+            } else {
+              totalStudyMin += task.minutes;
+              if (state.cycleDone[task.id]) doneStudyMin += task.minutes;
+            }
+          });
+        });
+
+        const pct = totalStudyMin > 0 ? Math.round((doneStudyMin / totalStudyMin) * 100) : 0;
+        document.getElementById('cycle-progress-text').textContent = `${pct}% (${formatMinutes(doneStudyMin)} / ${formatMinutes(totalStudyMin)})`;
+        document.getElementById('cycle-progress-bar').style.width = `${pct}%`;
+        document.getElementById('kpi-gym').textContent = `${doneGym} / 3`;
+        updateKPIs();
+      }
+
+      function renderCycle() {
+        const container = document.getElementById('cycle-container');
+        container.innerHTML = CYCLE_DAYS.map(day => {
+          const gymBadge = day.gym ? '<span class="badge badge-gym">Academia</span>' : '';
+          const tasksHtml = day.tasks.map(task => {
+            const checked = Boolean(state.cycleDone[task.id]);
+            return `
+              <label class="check-item ${checked ? 'done' : ''}">
+                <input type="checkbox" data-task-id="${task.id}" ${checked ? 'checked' : ''} />
+                <span>${escapeHtml(task.label)}</span>
+              </label>
+            `;
+          }).join('');
+
+          return `
+            <div class="day-card">
+              <div class="day-card-header">
+                <div>
+                  <div class="day-name">${escapeHtml(day.name)}</div>
+                  <div class="day-hours">${formatMinutes(day.totalMin)} líquidas</div>
+                </div>
+                ${gymBadge}
+              </div>
+              <div class="stack" style="gap:8px;">
+                ${tasksHtml}
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const id = cb.dataset.taskId;
+            state.cycleDone[id] = cb.checked;
+            cb.closest('.check-item').classList.toggle('done', cb.checked);
+            saveState();
+            updateCycleProgress();
+          });
+        });
+
+        updateCycleProgress();
+      }
+
+      document.getElementById('reset-cycle-btn').addEventListener('click', () => {
+        state.cycleDone = {};
+        saveState();
+        renderCycle();
+        showToast('Nova semana iniciada!');
+      });
+
+      // ================= SYLLABUS =================
+      function renderSyllabus() {
+        const container = document.getElementById('syllabus-container');
+        const query = document.getElementById('syllabus-search').value.trim().toLowerCase();
+        const priorityFilter = document.getElementById('syllabus-priority').value;
+
+        const filtered = SUBJECTS.filter(subj => {
+          if (priorityFilter !== 'Todas' && subj.priority !== priorityFilter) return false;
+          if (!query) return true;
+          const inName = subj.name.toLowerCase().includes(query);
+          const inTopics = subj.topics.some(t => t.toLowerCase().includes(query));
+          return inName || inTopics;
+        });
+
+        if (filtered.length === 0) {
+          container.innerHTML = '<div class="card empty-state">Nenhuma matéria ou tópico encontrado para este filtro.</div>';
+          return;
+        }
+
+        container.innerHTML = filtered.map(subj => {
+          const total = subj.topics.length;
+          const done = subj.topics.filter((_, idx) => Boolean(state.syllabusDone[`${subj.id}-${idx}`])).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+          const shortcutHtml = subj.shortcut
+            ? `<button type="button" class="btn ${subj.shortcut.btnClass} btn-sm subj-shortcut" data-subtab="${subj.shortcut.subtab}">${escapeHtml(subj.shortcut.label)}</button>`
+            : '';
+
+          const topicsHtml = subj.topics.map((topic, idx) => {
+            const key = `${subj.id}-${idx}`;
+            const checked = Boolean(state.syllabusDone[key]);
+            return `
+              <label class="check-item ${checked ? 'done' : ''}">
+                <input type="checkbox" data-topic-key="${key}" ${checked ? 'checked' : ''} />
+                <span>${escapeHtml(topic)}</span>
+              </label>
+            `;
+          }).join('');
+
+          return `
+            <details class="subject-card" ${query ? 'open' : ''}>
+              <summary>
+                <div style="display:flex; flex-direction:column; gap:4px; flex:1 1 260px;">
+                  <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px;">
+                    <strong style="font-size:15px;">${escapeHtml(subj.name)}</strong>
+                    <span class="badge ${priorityClass(subj.priority)}">Prioridade ${escapeHtml(subj.priority)}</span>
+                  </div>
+                  <span style="font-size:12px; color:var(--text-muted);">${escapeHtml(subj.meta)} &middot; ${done}/${total} tópicos (${pct}%)</span>
+                  <div class="progress-track" style="height:6px; max-width:340px; margin-top:2px;">
+                    <div class="progress-fill" style="width:${pct}%;"></div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  ${shortcutHtml}
+                  <span style="color:var(--text-muted); font-size:14px;">▾</span>
+                </div>
+              </summary>
+              <div class="subject-card-body">
+                ${topicsHtml}
+              </div>
+            </details>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.subj-shortcut').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            switchSubtab(btn.dataset.subtab);
+          });
+        });
+
+        container.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const key = cb.dataset.topicKey;
+            state.syllabusDone[key] = cb.checked;
+            saveState();
+            updateKPIs();
+            renderSyllabus();
+          });
+        });
+      }
+
+      document.getElementById('syllabus-search').addEventListener('input', renderSyllabus);
+      document.getElementById('syllabus-priority').addEventListener('change', renderSyllabus);
+
+      // ================= QUIZZES =================
+      function renderQuiz(containerId, scoreId, quizData, quizKey) {
+        const container = document.getElementById(containerId);
+        const scoreEl = document.getElementById(scoreId);
+        const answers = quizAnswers[quizKey] || {};
+
+        let correctCount = 0;
+        quizData.forEach((item, idx) => {
+          if (answers[idx] === item.answer) correctCount++;
+        });
+        scoreEl.textContent = `Placar: ${correctCount} / ${quizData.length}`;
+
+        container.innerHTML = quizData.map((item, qIdx) => {
+          const picked = answers[qIdx];
+          const answered = typeof picked === 'number';
+
+          const optsHtml = item.options.map((opt, oIdx) => {
+            let cls = 'quiz-opt';
+            if (answered) {
+              if (oIdx === item.answer) cls += ' correct';
+              else if (oIdx === picked) cls += ' wrong';
+            }
+            return `<button type="button" class="${cls}" data-q="${qIdx}" data-o="${oIdx}" ${answered ? 'disabled' : ''}>${escapeHtml(String.fromCharCode(65 + oIdx) + ') ' + opt)}</button>`;
+          }).join('');
+
+          const expCls = answered ? (picked === item.answer ? 'quiz-exp show ok' : 'quiz-exp show err') : 'quiz-exp';
+          const expPrefix = answered ? (picked === item.answer ? '✅ Correto! ' : '❌ Incorreto. ') : '';
+
+          return `
+            <div class="quiz-item">
+              <p class="quiz-question">${escapeHtml(item.q)}</p>
+              <div class="quiz-options">${optsHtml}</div>
+              <div class="${expCls}"><strong>${expPrefix}</strong>${escapeHtml(item.exp)}</div>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.quiz-opt').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const qIdx = Number(btn.dataset.q);
+            const oIdx = Number(btn.dataset.o);
+            quizAnswers[quizKey][qIdx] = oIdx;
+            renderQuiz(containerId, scoreId, quizData, quizKey);
+          });
+        });
+      }
+
+      // ================= INIT =================
+      updateCountdown();
+      populateSubjectSelect();
+      populateLibrarySelects();
+      refreshApiKeyUI();
+      setDefaultDates();
+      renderCycle();
+      renderSyllabus();
+      renderQuiz('afo-quiz-container', 'afo-score', AFO_QUIZ, 'afo');
+      renderQuiz('tiseg-quiz-container', 'tiseg-score', TISEG_QUIZ, 'tiseg');
+      renderStudyLogs();
+      renderEssays();
+      renderLibrary();
+      updateKPIs();
+      applyTheme();
+    });
+  </script>
+</body>
+</html>
